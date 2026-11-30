@@ -18,40 +18,64 @@
 </header>
 <main>
 <article class="prose"><h1>GlanceDeck Privacy / 浮知隐私</h1>
-<p>GlanceDeck (浮知) is designed to work entirely on the Mac. This policy
-describes the macOS app as shipped.</p>
-<p>浮知完全在 Mac 本地运行。本政策适用于当前发布的 macOS 应用。</p>
-<h2>Local by design / 本地运行</h2>
-<p>GlanceDeck stores decks and preferences on your Mac. It does not create an
-account, synchronize data to a server, or send learning activity to the
-developer.</p>
-<p>浮知将卡组和偏好设置保存在你的 Mac 上，不会创建账号、将数据同步到服务器，
-也不会把学习活动发送给开发者。</p>
-<h2>No network or analytics / 无网络与分析</h2>
-<p>The app makes no network requests and includes no analytics, advertising, or
-third-party tracking SDKs.</p>
-<p>应用不会发起网络请求，也不包含分析、广告或第三方跟踪 SDK。</p>
+<p>GlanceDeck (浮知) is local-first. Markdown mode keeps learning data on this
+Mac. iCloud mode is optional and uses the private CloudKit database in your
+Apple account. This policy describes the macOS app as shipped.</p>
+<p>浮知是一款本地优先的应用。Markdown 模式将学习数据保存在这台 Mac 上。iCloud
+模式按需启用，并使用你 Apple 账号中的 CloudKit 私有数据库。本政策适用于当前
+发布的 macOS 应用。</p>
+<h2>Local-first storage / 本地优先</h2>
+<p>GlanceDeck stores Markdown decks, an account-scoped SQLite library,
+preferences, and sync state on your Mac. Markdown mode sends no learning data
+over the network. If you enable iCloud mode, decks, cards, tags, revisions,
+and deletion markers sync only through the private CloudKit database in your
+Apple account. The developer does not receive your learning content, and
+GlanceDeck has no separate account.</p>
+<p>浮知会在你的 Mac 上保存 Markdown 卡组、按账号隔离的 SQLite 卡库、偏好设置和
+同步状态。Markdown 模式不会通过网络发送学习数据。启用 iCloud 模式后，卡组、
+卡片、标签、修订和删除标记只会通过你 Apple 账号中的 CloudKit 私有数据库同步。
+开发者不会收到你的学习内容，浮知也没有独立账号。</p>
+<h2>iCloud synchronization / iCloud 同步</h2>
+<p>iCloud mode uses Apple's CloudKit service and silent push notifications to
+keep other Macs current. Apple processes your iCloud account and network
+traffic under its terms. The developer cannot browse or read your private
+database. Offline changes stay on this Mac until the account and network are
+available.</p>
+<p>iCloud 模式使用 Apple 的 CloudKit 服务和静默推送让其他 Mac 保持最新。Apple
+按自己的条款处理你的 iCloud 账号和网络流量。开发者无法浏览或读取你的私有
+数据库。离线更改会保存在这台 Mac，直到账号与网络可用。</p>
+<h2>No analytics or tracking / 无分析与跟踪</h2>
+<p>The app includes no analytics, advertising, or third-party tracking SDKs.
+Network access is used only for CloudKit sync and Apple push notifications
+when you enable iCloud mode.</p>
+<p>应用不包含分析、广告或第三方跟踪 SDK。只有在你启用 iCloud 模式时，网络访问
+才会用于 CloudKit 同步和 Apple 推送通知。</p>
 <h2>File access / 文件访问</h2>
-<p>The app reads and writes only its managed deck folder and files you choose in
-the macOS open or save panel. macOS bookmarks let an external Markdown file
-remain available between launches. You can remove a deck or revoke file
-permission at any time.</p>
-<p>应用只会读写自己的托管卡组文件夹，以及你在 macOS 打开或存储面板中选择的文件。
-macOS 书签让外部 Markdown 文件在重启后仍可访问。你可以随时移除卡组或撤销文件
-权限。</p>
+<p>The app reads and writes its managed folders and files you choose in the
+macOS open or save panel. macOS bookmarks let an external Markdown file remain
+available between launches. You can remove a deck or revoke file permission at
+any time.</p>
+<p>应用会读写自己的托管文件夹，以及你在 macOS 打开或存储面板中选择的文件。
+macOS 书签让外部 Markdown 文件在重启后仍可访问。你可以随时移除卡组或撤销
+文件权限。</p>
 <h2>What is stored / 存储内容</h2>
 <ul>
-<li>Markdown deck copies in Application Support. / Application Support 中的 Markdown 卡组副本。</li>
-<li>Deck selections, window position, and whether the welcome guide was shown. / 卡组选择、窗口位置，以及欢迎指南是否已显示。</li>
+<li>Markdown deck copies and an iCloud library database in Application Support. / Application Support 中的 Markdown 卡组副本和 iCloud 卡库数据库。</li>
+<li>Deck selections, appearance, window position, and whether the welcome guide was shown. / 卡组选择、外观、窗口位置，以及欢迎指南是否已显示。</li>
 <li>Security-scoped bookmarks for external Markdown files you explicitly link. / 你明确链接的外部 Markdown 文件的安全作用域书签。</li>
+<li>Account-scoped revisions, conflict copies, deletion markers, and pending CloudKit changes. / 按账号隔离的修订、冲突副本、删除标记和待同步的 CloudKit 更改。</li>
+<li>Replacement backups you choose to keep in <code>Application Support/GlanceDeck/Backups</code>. / 你选择保留在 <code>Application Support/GlanceDeck/Backups</code> 的覆盖前备份。</li>
+<li>CloudKit records in your private iCloud database while iCloud mode is enabled. / 启用 iCloud 模式期间，你 iCloud 私有数据库中的 CloudKit 记录。</li>
 </ul>
 <h2>Deleting your data / 删除数据</h2>
-<p>You can delete managed decks in Finder and remove external decks in Settings.
-Removing the app's container with your usual macOS tools also removes its
-preferences and managed files.</p>
-<p>你可以在访达中删除托管卡组，并在设置中移除外部卡组。使用常用的 macOS 工具
-删除应用容器，也会移除其偏好设置和托管文件。</p>
-<h2>Questions / 问题</h2>
+<p>Deleting a Markdown deck or the app's local container removes that local data.
+Deleting the app from one Mac does not delete iCloud records for other Macs.
+You can export or replace the iCloud library from Settings, and manage iCloud
+data through your Apple account.</p>
+<p>删除 Markdown 卡组或应用本地容器会移除对应的本机数据。从一台 Mac 删除应用
+不会删除其他 Mac 使用的 iCloud 记录。你可以从设置导出或覆盖 iCloud 卡库，并
+通过 Apple 账号管理 iCloud 数据。</p>
+<h2>Contact / 联系</h2>
 <p>For privacy questions, email <a href="mailto:neostorm@163.com">neostorm@163.com</a>.</p>
 <p>如有隐私问题，请发送邮件至 <a href="mailto:neostorm@163.com">neostorm@163.com</a>。</p>
 <p>Last updated: November 30, 2026 / 最后更新：2026 年 11 月 30 日</p></article>

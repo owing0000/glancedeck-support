@@ -18,8 +18,10 @@
 </header>
 <main>
 <article class="prose"><h1>GlanceDeck Support / 浮知支持</h1>
-<p>GlanceDeck (浮知) is a local menu-bar study app for macOS 14 and later.</p>
-<p>浮知是一款适用于 macOS 14 及以上版本的本地菜单栏学习应用。</p>
+<p>GlanceDeck (浮知) is a local-first menu-bar study app for macOS 14 and later.
+Markdown decks work entirely on this Mac. iCloud mode is optional.</p>
+<p>浮知是一款适用于 macOS 14 及以上版本的本地优先菜单栏学习应用。Markdown 卡组
+完全在这台 Mac 上运行，iCloud 模式按需启用。</p>
 <h2>Getting started / 开始使用</h2>
 <p>Launch GlanceDeck and a card appears in a small floating window. Click the
 card to move to another card. A two-finger horizontal swipe does the same.</p>
@@ -45,19 +47,58 @@ Copy. Closing with unsaved work asks before discarding it.</p>
 <p>从菜单栏选择新建卡组或新建卡片。卡片更多菜单和文件菜单都能打开编辑器。使用
 按钮或 ⌘S 保存。如果卡组在别处发生变化，编辑器会保留草稿，并提供重新载入或
 存储副本。关闭未保存的窗口前会先询问。</p>
-<h2>Deck files / 卡组文件</h2>
-<p>Managed decks live in <code>Application Support/CardApp/Decks</code>. You can import a
+<h2>Libraries / 卡库</h2>
+<p>Settings offers a Markdown library and an iCloud library. Each Mac remembers
+its choice. Switching libraries opens the selected library and preserves the
+other one. An upgrade keeps the existing Markdown library until you choose
+iCloud.</p>
+<p>设置提供 Markdown 与 iCloud 两种卡库。每台 Mac 会记住自己的选择。切换卡库会
+打开对应内容并保留另一套卡库。升级后继续使用原有 Markdown 卡库，直到你主动
+选择 iCloud。</p>
+<h2>iCloud sync / iCloud 同步</h2>
+<p>iCloud mode saves changes locally first and syncs decks, cards, ordered tags,
+revisions, and deletion markers through the private CloudKit database in your
+Apple account. The status row in Settings shows waiting changes, uploads,
+fetches, failures, and the last fetch time. Sync Now retries immediately.</p>
+<p>iCloud 模式会先在本机保存更改，再通过你 Apple 账号中的 CloudKit 私有数据库
+同步卡组、卡片、有序标签、修订和删除标记。设置中的状态行会显示待上传、同步、
+拉取、失败情况和最近拉取时间。「立即同步」可马上重试。</p>
+<ul>
+<li>Sign in to iCloud in System Settings before enabling iCloud mode. / 启用 iCloud 模式前，请先在系统设置中登录 iCloud。</li>
+<li>Other Macs using the same Apple account and GlanceDeck can share the library. / 使用同一 Apple 账号和浮知的其他 Mac 可以共享此卡库。</li>
+<li>Offline edits stay on this Mac and upload when the account and network are available. / 离线更改会保存在这台 Mac，并在账号与网络可用时上传。</li>
+<li>Removing the app from one Mac does not remove its iCloud records. / 从一台 Mac 删除应用不会移除它的 iCloud 记录。</li>
+</ul>
+<h2>Import, export, and full replacement / 导入、导出与整库覆盖</h2>
+<p>Settings can export every iCloud deck to Markdown. Replace iCloud Library
+previews the Markdown source, target account, current counts, and backup
+location before changing the cloud library. The current iCloud library is
+backed up first unless you explicitly skip the backup. Other Macs switch only
+after the new library passes its manifest check.</p>
+<p>设置可将 iCloud 卡库中的每个卡组导出为 Markdown。「用 Markdown 覆盖…」会在
+修改云端卡库前显示 Markdown 来源、目标账号、当前数量和备份位置。默认先备份
+当前 iCloud 卡库，你也可以明确跳过。其他 Mac 只会在新卡库通过 manifest 校验
+后切换。</p>
+<p>If a Mac returns with edits made against an older iCloud library, those edits
+are kept in a deck titled with “Recovered Offline Edits”. Review the recovered
+deck and remove it when you are done.</p>
+<p>如果一台 Mac 带着旧 iCloud 卡库的编辑内容回归，这些更改会保留在标题含
+「离线编辑恢复」的卡组中。请检查恢复内容，处理后可删除。</p>
+<h2>Markdown deck files / Markdown 卡组文件</h2>
+<p>Managed decks live in <code>Application Support/GlanceDeck/Decks</code>. You can import a
 Markdown deck as a managed copy, link an external file, reveal it in Finder,
 or export a copy. If macOS reports that access is required, open Settings and
 choose Reauthorize for that external deck. The original file stays where it is.</p>
-<p>托管卡组位于 <code>Application Support/CardApp/Decks</code>。你可以将 Markdown 导入为托管
+<p>托管卡组位于 <code>Application Support/GlanceDeck/Decks</code>。你可以将 Markdown 导入为托管
 副本、链接外部文件、在访达中显示，或导出副本。如果 macOS 提示需要访问权限，
 请在设置中对该外部卡组选择重新授权。原文件会保留在原位置。</p>
 <h2>Contacting support / 联系支持</h2>
-<p>For help, describe what you did, what happened, and your macOS version. Email
-<a href="mailto:neostorm@163.com">neostorm@163.com</a>.</p>
-<p>如需帮助，请说明你的操作、出现的问题和 macOS 版本，并发送邮件至
-<a href="mailto:neostorm@163.com">neostorm@163.com</a>。</p>
+<p>For help, describe what you did, what happened, your macOS version, and which
+library was active. Email <a href="mailto:neostorm@163.com">neostorm@163.com</a>. Please
+do not send private card content unless it is necessary to explain the issue.</p>
+<p>如需帮助，请说明你的操作、出现的问题、macOS 版本，以及当时使用的卡库，并发送
+邮件至 <a href="mailto:neostorm@163.com">neostorm@163.com</a>。除非解释问题所必需，请勿发送
+私人卡片内容。</p>
 <p>The same guidance is available from <strong>Help &gt; Support</strong> inside the app.</p>
 <p>应用内也可从 <strong>帮助 &gt; 支持</strong> 查看相同内容。</p>
 <p>Last updated: November 30, 2026 / 最后更新：2026 年 11 月 30 日</p></article>
